@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基本情報技術者試験 学習教材 | SESエンジニア向け</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Fira+Code:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg0: #f6f5f0;
+  --bg1: #ffffff;
+  --bg2: #f0efe8;
+  --bg3: #e8e6dc;
+  --ink: #1a1a1a;
+  --ink2: #4a4a4a;
+  --ink3: #7a7a7a;
+  --ink4: #a0a0a0;
+  --pri: #2563eb;
+  --pri-bg: rgba(37,99,235,0.06);
+  --pri-border: rgba(37,99,235,0.18);
+  --acc: #d97706;
+  --acc-bg: rgba(217,119,6,0.06);
+  --acc-border: rgba(217,119,6,0.2);
+  --grn: #059669;
+  --grn-bg: rgba(5,150,105,0.06);
+  --grn-border: rgba(5,150,105,0.18);
+  --red: #dc2626;
+  --red-bg: rgba(220,38,38,0.05);
+  --red-border: rgba(220,38,38,0.18);
+  --pur: #7c3aed;
+  --pur-bg: rgba(124,58,237,0.06);
+  --pur-border: rgba(124,58,237,0.18);
+  --pink: #db2777;
+  --mono: 'Fira Code', monospace;
+  --sans: 'Noto Sans JP', 'DM Sans', sans-serif;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--bg0); color: var(--ink); line-height:1.85; min-height:100vh; }
+
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--bg0); }
+::-webkit-scrollbar-thumb { background:var(--ink4); border-radius:3px; }
+
+/* ===== HEADER ===== */
+.hdr {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(246,245,240,0.92); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--bg3); height:54px;
+  display:flex; align-items:center; justify-content:space-between; padding:0 1.5rem;
+}
+.hdr-left { display:flex; align-items:center; gap:10px; }
+.hdr-left .badge { background:var(--pri); color:#fff; padding:3px 10px; border-radius:5px; font:700 0.65rem var(--mono); letter-spacing:0.04em; }
+.hdr-left .title { font-weight:700; font-size:0.92rem; color:var(--ink); letter-spacing:-0.02em; }
+.hdr-right { display:flex; align-items:center; gap:12px; font-size:0.78rem; color:var(--ink3); }
+.hdr-prog { width:110px; height:4px; background:var(--bg3); border-radius:2px; overflow:hidden; }
+.hdr-prog-fill { height:100%; background:linear-gradient(90deg,var(--pri),var(--pur)); border-radius:2px; transition:width 0.5s; }
+
+/* ===== TABS ===== */
+.tabs { display:flex; justify-content:center; gap:3px; padding:70px 1.5rem 0; max-width:880px; margin:0 auto; }
+.tab {
+  padding:11px 22px; border:none; background:transparent;
+  color:var(--ink3); font:500 0.86rem var(--sans); cursor:pointer;
+  border-radius:var(--radius) var(--radius) 0 0; transition:all 0.2s;
+  position:relative;
+}
+.tab:hover { color:var(--ink2); background:rgba(0,0,0,0.02); }
+.tab.on { color:var(--pri); background:var(--bg1); font-weight:600; }
+.tab.on::after { content:''; position:absolute; bottom:0; left:20%; right:20%; height:2px; background:var(--pri); border-radius:1px; }
+.tab .ic { margin-right:5px; }
+.tab .tg { margin-left:6px; background:var(--pri); color:#fff; font:700 0.58rem var(--mono); padding:2px 6px; border-radius:3px; }
+
+/* ===== CONTENT ===== */
+.wrap { max-width:960px; margin:0 auto; padding:0 1.5rem 5rem; }
+.pane { display:none; animation:fu 0.3s ease; }
+.pane.on { display:block; }
+@keyframes fu { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.pane-hd { text-align:center; padding:1.8rem 0 2rem; }
+.pane-hd h1 { font-size:1.55rem; font-weight:800; letter-spacing:-0.03em; color:var(--ink); }
+.pane-hd p { color:var(--ink3); font-size:0.88rem; max-width:520px; margin:0.3rem auto 0; }
+
+/* Sub-tabs for learn section */
+.sub-tabs { display:flex; gap:6px; margin-bottom:1.5rem; flex-wrap:wrap; }
+.sub-tab {
+  padding:8px 16px; border:1px solid var(--bg3); background:var(--bg1);
+  color:var(--ink3); font:500 0.8rem var(--sans); cursor:pointer;
+  border-radius:20px; transition:all 0.2s;
+}
+.sub-tab:hover { border-color:var(--pri-border); color:var(--pri); }
+.sub-tab.on { background:var(--pri); color:#fff; border-color:var(--pri); }
+.sub-pane { display:none; }
+.sub-pane.on { display:block; animation:fu 0.25s ease; }
+
+/* ===== CARDS ===== */
+.card {
+  background:var(--bg1); border:1px solid var(--bg3);
+  border-radius:var(--radius-lg); padding:1.8rem; margin-bottom:1.2rem;
+  box-shadow:var(--shadow); transition:box-shadow 0.3s;
+}
+.card:hover { box-shadow:var(--shadow-lg); }
+.card h2 { font-size:1.15rem; font-weight:700; margin-bottom:0.3rem; letter-spacing:-0.02em; display:flex; align-items:center; gap:8px; color:var(--ink); }
+.card h2 .n { font:700 0.62rem var(--mono); color:var(--pri); background:var(--pri-bg); padding:3px 8px; border-radius:4px; letter-spacing:0.05em; border:1px solid var(--pri-border); }
+.card h3 { font-size:0.95rem; font-weight:600; margin:1.3rem 0 0.5rem; color:var(--pri); display:flex; align-items:center; gap:6px; }
+.card p { color:var(--ink2); font-size:0.88rem; margin-bottom:0.8rem; }
+.card ul { list-style:none; margin:0.3rem 0 0.7rem; }
+.card ul li { color:var(--ink2); font-size:0.86rem; padding:3px 0 3px 18px; position:relative; line-height:1.75; }
+.card ul li::before { content:'▸'; position:absolute; left:2px; color:var(--pri); font-weight:700; }
+
+.kw { display:inline; background:var(--pri-bg); color:var(--pri); padding:1px 6px; border-radius:3px; font:600 0.82rem var(--mono); border:1px solid var(--pri-border); }
+.kw-o { background:var(--acc-bg); color:var(--acc); border-color:var(--acc-border); }
+.kw-g { background:var(--grn-bg); color:var(--grn); border-color:var(--grn-border); }
+.kw-p { background:var(--pur-bg); color:var(--pur); border-color:var(--pur-border); }
+
+.cbox {
+  background:var(--bg2); border:1px solid var(--bg3);
+  border-radius:var(--radius); padding:1.1rem 1.3rem; margin:0.9rem 0;
+  font:0.76rem/1.7 var(--mono); color:var(--ink2); overflow-x:auto; white-space:pre;
+}
+.cbox .g { color:var(--grn); font-weight:600; }
+.cbox .b { color:var(--pri); font-weight:600; }
+.cbox .o { color:var(--acc); font-weight:600; }
+.cbox .r { color:var(--red); font-weight:600; }
+.cbox .p { color:var(--pur); font-weight:600; }
+.cbox .pk { color:var(--pink); font-weight:600; }
+.cbox .dim { color:var(--ink4); }
+
+.tip { background:var(--grn-bg); border-left:3px solid var(--grn); border-radius:0 var(--radius) var(--radius) 0; padding:0.8rem 1rem; margin:0.7rem 0; font-size:0.86rem; color:var(--ink2); }
+.tip strong { color:var(--grn); }
+.warn { background:var(--red-bg); border-left:3px solid var(--red); border-radius:0 var(--radius) var(--radius) 0; padding:0.8rem 1rem; margin:0.7rem 0; font-size:0.86rem; color:var(--ink2); }
+.warn strong { color:var(--red); }
+.info { background:var(--pri-bg); border-left:3px solid var(--pri); border-radius:0 var(--radius) var(--radius) 0; padding:0.8rem 1rem; margin:0.7rem 0; font-size:0.86rem; color:var(--ink2); }
+.info strong { color:var(--pri); }
+
+/* Compare table */
+.ctbl { width:100%; border-collapse:collapse; margin:0.7rem 0; font-size:0.8rem; }
+.ctbl th { text-align:left; padding:8px 10px; background:var(--bg2); color:var(--ink3); font:600 0.72rem var(--mono); text-transform:uppercase; letter-spacing:0.04em; border-bottom:1px solid var(--bg3); }
+.ctbl td { padding:8px 10px; border-bottom:1px solid var(--bg3); color:var(--ink2); font-size:0.82rem; }
+.ctbl tr:hover td { background:var(--pri-bg); }
+
+/* ===== SIM ===== */
+.sim { background:var(--bg1); border:1px solid var(--bg3); border-radius:var(--radius-lg); overflow:hidden; margin-bottom:1.6rem; box-shadow:var(--shadow); }
+.sim-hd { background:var(--bg2); padding:0.8rem 1.2rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--bg3); }
+.sim-hd h3 { font-size:0.92rem; font-weight:600; display:flex; align-items:center; gap:7px; color:var(--ink); }
+.sim-hd .live { font:700 0.6rem var(--mono); padding:3px 8px; border-radius:4px; background:var(--grn); color:#fff; letter-spacing:0.05em; }
+.sim-bd { padding:1.3rem; }
+
+.fg { margin-bottom:0.9rem; }
+.fg label { display:block; font-size:0.78rem; font-weight:500; color:var(--ink3); margin-bottom:4px; }
+.fg select, .fg input[type="text"], .fg input[type="number"], .fg textarea {
+  width:100%; padding:8px 11px; background:var(--bg0);
+  border:1px solid var(--bg3); border-radius:6px;
+  color:var(--ink); font:0.82rem var(--sans); outline:none; transition:border-color 0.2s;
+}
+.fg textarea { font-family:var(--mono); font-size:0.78rem; resize:vertical; min-height:120px; line-height:1.6; }
+.fg select:focus, .fg input:focus, .fg textarea:focus { border-color:var(--pri); }
+.row2 { display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; }
+.row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.7rem; }
+
+.btn {
+  padding:8px 18px; border:none; border-radius:6px;
+  font:600 0.84rem var(--sans); cursor:pointer;
+  transition:all 0.2s; display:inline-flex; align-items:center; gap:6px;
+}
+.btn-p { background:var(--pri); color:#fff; }
+.btn-p:hover { background:#1d4ed8; transform:translateY(-1px); box-shadow:0 4px 12px rgba(37,99,235,0.25); }
+.btn-s { background:var(--bg2); color:var(--ink2); border:1px solid var(--bg3); }
+.btn-s:hover { background:var(--bg3); }
+.btn-g { background:var(--grn); color:#fff; }
+.btn-g:hover { background:#047857; }
+.btn-r { background:var(--red-bg); color:var(--red); border:1px solid var(--red-border); }
+.acts { display:flex; gap:7px; margin-top:1rem; flex-wrap:wrap; }
+
+.out {
+  background:var(--bg2); border:1px solid var(--bg3);
+  border-radius:var(--radius); padding:0.8rem 1rem; margin-top:0.9rem;
+  font:0.76rem/1.7 var(--mono); color:var(--ink2);
+  max-height:400px; overflow-y:auto; display:none;
+}
+.out.vis { display:block; animation:fu 0.2s ease; }
+.out .ok { color:var(--grn); }
+.out .er { color:var(--red); }
+.out .wr { color:var(--acc); }
+.out .in { color:var(--pri); }
+
+/* ===== QUIZ ===== */
+.qc { background:var(--bg1); border:1px solid var(--bg3); border-radius:var(--radius-lg); padding:1.8rem; margin-bottom:1.2rem; box-shadow:var(--shadow); }
+.qc .qn { font:700 0.62rem var(--mono); color:var(--pri); background:var(--pri-bg); padding:3px 9px; border-radius:4px; display:inline-block; margin-bottom:8px; letter-spacing:0.05em; border:1px solid var(--pri-border); }
+.qc .cat { font:600 0.62rem var(--mono); padding:3px 8px; border-radius:4px; display:inline-block; margin-bottom:8px; margin-left:6px; }
+.cat-t { background:var(--pri-bg); color:var(--pri); border:1px solid var(--pri-border); }
+.cat-m { background:var(--acc-bg); color:var(--acc); border:1px solid var(--acc-border); }
+.cat-s { background:var(--pur-bg); color:var(--pur); border:1px solid var(--pur-border); }
+.cat-b { background:var(--grn-bg); color:var(--grn); border:1px solid var(--grn-border); }
+.qc .qt { font-size:0.98rem; font-weight:600; margin-bottom:1rem; line-height:1.75; color:var(--ink); }
+.qc .scenario { background:var(--bg2); border:1px solid var(--bg3); border-radius:var(--radius); padding:0.7rem 0.9rem; margin-bottom:0.9rem; font:0.82rem/1.7 var(--mono); color:var(--ink2); white-space:pre-wrap; }
+.qos { display:flex; flex-direction:column; gap:6px; }
+.qo {
+  padding:10px 13px; background:var(--bg0); border:1px solid var(--bg3);
+  border-radius:var(--radius); cursor:pointer; transition:all 0.2s;
+  font-size:0.86rem; color:var(--ink2); display:flex; align-items:flex-start; gap:8px;
+}
+.qo:hover { background:var(--pri-bg); border-color:var(--pri-border); color:var(--ink); }
+.qo .ol { width:25px; height:25px; border-radius:50%; display:flex; align-items:center; justify-content:center; font:700 0.76rem var(--sans); background:var(--bg2); color:var(--ink3); flex-shrink:0; transition:all 0.2s; margin-top:1px; }
+.qo.sel { border-color:var(--pri); background:var(--pri-bg); }
+.qo.sel .ol { background:var(--pri); color:#fff; }
+.qo.ok { border-color:var(--grn); background:var(--grn-bg); }
+.qo.ok .ol { background:var(--grn); color:#fff; }
+.qo.ng { border-color:var(--red); background:var(--red-bg); }
+.qo.ng .ol { background:var(--red); color:#fff; }
+.qo.dis { pointer-events:none; }
+.qe { margin-top:0.8rem; padding:0.8rem 1rem; border-radius:var(--radius); font-size:0.86rem; line-height:1.8; display:none; }
+.qe.vis { display:block; animation:fu 0.25s ease; }
+.qe.ok-e { background:var(--grn-bg); border-left:3px solid var(--grn); color:var(--ink2); }
+.qe.ng-e { background:var(--red-bg); border-left:3px solid var(--red); color:var(--ink2); }
+.sb { background:var(--bg1); border:1px solid var(--bg3); border-radius:var(--radius-lg); padding:2.5rem; text-align:center; display:none; box-shadow:var(--shadow-lg); }
+.sb.vis { display:block; animation:fu 0.4s ease; }
+.sr { width:120px; height:120px; border-radius:50%; margin:0 auto 1rem; display:flex; align-items:center; justify-content:center; font:900 2rem var(--mono); position:relative; }
+.sr::before { content:''; position:absolute; inset:-3px; border-radius:50%; padding:3px; background:conic-gradient(var(--pri) var(--pct), var(--bg3) var(--pct)); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+
+/* Algo visual */
+.algo-vis { display:flex; gap:3px; align-items:flex-end; height:180px; padding:10px; background:var(--bg2); border:1px solid var(--bg3); border-radius:var(--radius); margin:0.8rem 0; justify-content:center; }
+.algo-bar { width:28px; border-radius:3px 3px 0 0; transition:all 0.3s ease; display:flex; align-items:flex-start; justify-content:center; padding-top:4px; font:600 0.6rem var(--mono); color:#fff; min-height:12px; }
+.algo-bar.active { outline:2px solid var(--red); outline-offset:2px; }
+.algo-bar.sorted { opacity:0.5; }
+.algo-bar.comparing { outline:2px solid var(--acc); outline-offset:2px; }
+
+/* Trace table */
+.trace-tbl { width:100%; border-collapse:collapse; font:0.75rem var(--mono); margin:0.5rem 0; }
+.trace-tbl th { padding:6px 8px; background:var(--bg2); color:var(--ink3); border:1px solid var(--bg3); font-weight:600; font-size:0.7rem; }
+.trace-tbl td { padding:6px 8px; border:1px solid var(--bg3); color:var(--ink2); text-align:center; }
+.trace-tbl tr.hl td { background:var(--pri-bg); font-weight:600; color:var(--pri); }
+
+@media (max-width:768px) {
+  .tabs { padding:66px 0.5rem 0; }
+  .tab { padding:8px 12px; font-size:0.78rem; }
+  .wrap { padding:0 0.8rem 3rem; }
+  .card,.sim-bd,.qc { padding:1.2rem; }
+  .row2,.row3 { grid-template-columns:1fr; }
+  .sub-tabs { gap:4px; }
+  .sub-tab { padding:6px 12px; font-size:0.75rem; }
+  .algo-vis { height:140px; }
+  .algo-bar { width:20px; font-size:0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-left">
+    <span class="badge">FE</span>
+    <span class="title">基本情報技術者試験</span>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-prog"><div class="hdr-prog-fill" id="gP" style="width:0%"></div></div>
+    <span id="gPT">0%</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab on" onclick="go('learn')"><span class="ic">📖</span>解説</button>
+  <button class="tab" onclick="go('sim')"><span class="ic">🖥️</span>シミュレーター<span class="tg">実践</span></button>
+  <button class="tab" onclick="go('quiz')"><span class="ic">✅</span>クイズ</button>
+</nav>
+
+<main class="wrap">
+
+<!-- ==================== LEARN ==================== -->
+<div class="pane on" id="p-learn">
+<div class="pane-hd">
+  <h1>基本情報技術者試験 要点整理</h1>
+  <p>科目A（テクノロジ・マネジメント・ストラテジ）と科目B（アルゴリズム）を体系的に学びます。</p>
+</div>
+
+<div class="sub-tabs">
+  <button class="sub-tab on" onclick="goSub('tech')">💻 テクノロジ</button>
+  <button class="sub-tab" onclick="goSub('mgmt')">📋 マネジメント</button>
+  <button class="sub-tab" onclick="goSub('str')">💼 ストラテジ</button>
+  <button class="sub-tab" onclick="goSub('algo')">🧩 科目B アルゴリズム</button>
+</div>
+
+<!-- ===== TECHNOLOGY ===== -->
+<div class="sub-pane on" id="sp-tech">
+
+<div class="card">
+  <h2><span class="n">TECH 01</span> ネットワーク基礎</h2>
+  <p>ネットワークは毎回必ず出題される最重要分野です。OSI参照モデルとTCP/IPの対応を正確に押さえましょう。</p>
+
+  <h3>🌐 OSI参照モデルと TCP/IP</h3>
+  <div class="cbox"><span class="b">OSI 7層モデル            TCP/IP 4層        代表プロトコル</span>
+┌──────────────────┬──────────────────┬─────────────────────┐
+│ <span class="p">7. アプリケーション層</span> │                  │ HTTP, HTTPS, SMTP,  │
+│ <span class="p">6. プレゼンテーション層</span>│ <span class="b">アプリケーション層</span>│ FTP, DNS, DHCP,     │
+│ <span class="p">5. セッション層</span>       │                  │ POP3, IMAP, SSH,NTP │
+├──────────────────┼──────────────────┼─────────────────────┤
+│ <span class="o">4. トランスポート層</span>   │ <span class="o">トランスポート層</span>  │ <span class="g">TCP</span>(信頼性), <span class="r">UDP</span>(速度)│
+├──────────────────┼──────────────────┼─────────────────────┤
+│ <span class="g">3. ネットワーク層</span>     │ <span class="g">インターネット層</span>  │ IP, ICMP, ARP       │
+├──────────────────┼──────────────────┼─────────────────────┤
+│ <span class="dim">2. データリンク層</span>     │ <span class="dim">ネットワーク      </span>│ Ethernet, PPP,      │
+│ <span class="dim">1. 物理層</span>             │ <span class="dim">インタフェース層</span>  │ Wi-Fi (IEEE802.11)  │
+└──────────────────┴──────────────────┴─────────────────────┘</div>
+
+  <h3>📡 IPアドレスとサブネット</h3>
+  <div class="cbox"><span class="b">サブネットマスクの計算（超頻出）</span>
+
+例: 192.168.1.0<span class="g">/24</span>
+
+  /24 = 先頭24ビットがネットワーク部
+  サブネットマスク: <span class="b">255.255.255.0</span>
+  ホスト部: 32 - 24 = <span class="g">8ビット</span>
+  IPアドレス数: 2^8 = <span class="g">256個</span>
+  使用可能ホスト数: 256 - 2 = <span class="o">254個</span>
+    （ネットワークアドレスとブロードキャストを除く）
+
+<span class="dim">■ よく出るサブネット一覧</span>
+  /24 → 255.255.255.0   → ホスト 254台
+  /25 → 255.255.255.128 → ホスト 126台
+  /26 → 255.255.255.192 → ホスト  62台
+  /27 → 255.255.255.224 → ホスト  30台
+  /28 → 255.255.255.240 → ホスト  14台</div>
+
+  <div class="tip"><strong>💡 出題ポイント：</strong>「/26のネットワークで使用可能なホスト数は？」→ 2^(32-26) - 2 = 62台。この計算は毎回のように出ます。</div>
+</div>
+
+<div class="card">
+  <h2><span class="n">TECH 02</span> セキュリティ</h2>
+  <p>セキュリティは科目A で最も配点が高い分野の一つです。暗号化・認証・攻撃手法を体系的に整理しましょう。</p>
+
+  <h3>🔐 暗号化方式の比較</h3>
+  <table class="ctbl">
+    <thead><tr><th></th><th>共通鍵暗号</th><th>公開鍵暗号</th><th>ハイブリッド暗号</th></tr></thead>
+    <tbody>
+      <tr><td style="font-weight:600">代表例</td><td>AES, DES</td><td>RSA, 楕円曲線</td><td>TLS/SSL</td></tr>
+      <tr><td style="font-weight:600">鍵の数</td><td>送受信で同じ1つ</td><td>公開鍵 + 秘密鍵</td><td>両方を使用</td></tr>
+      <tr><td style="font-weight:600">速度</td><td>高速</td><td>低速</td><td>高速（本体は共通鍵）</td></tr>
+      <tr><td style="font-weight:600">鍵配送問題</td><td>あり（課題）</td><td>なし（公開鍵は公開可）</td><td>解決済み</td></tr>
+      <tr><td style="font-weight:600">用途</td><td>大量データ暗号化</td><td>鍵交換, 署名</td><td>HTTPS 通信</td></tr>
+    </tbody>
+  </table>
+
+  <h3>🔑 デジタル署名の仕組み</h3>
+  <div class="cbox"><span class="b">デジタル署名（改ざん検知 + 送信者認証）</span>
+
+<span class="g">送信者:</span>
+  ① メッセージの<span class="o">ハッシュ値</span>を計算（SHA-256等）
+  ② ハッシュ値を送信者の<span class="r">秘密鍵</span>で暗号化 → 署名
+
+<span class="b">受信者:</span>
+  ① 署名を送信者の<span class="g">公開鍵</span>で復号 → ハッシュ値A
+  ② メッセージからハッシュ値を計算 → ハッシュ値B
+  ③ A と B が一致 → <span class="g">改ざんなし＆送信者は本人</span>
+
+<span class="dim">※ 暗号化と逆！暗号化は「公開鍵で暗号化→秘密鍵で復号」
+  署名は「秘密鍵で暗号化→公開鍵で復号」</span></div>
+
+  <h3>🛡️ 主要な攻撃手法</h3>
+  <ul>
+    <li><span class="kw">SQLインジェクション</span>：入力フォームに不正SQL → DB操作。対策: プレースホルダ</li>
+    <li><span class="kw">XSS</span>（クロスサイトスクリプティング）：不正スクリプト埋込。対策: サニタイジング</li>
+    <li><span class="kw">CSRF</span>：ログイン中のユーザーに意図しない操作。対策: トークン検証</li>
+    <li><span class="kw">DoS / DDoS</span>：大量リクエストでサービス停止。対策: WAF, CDN</li>
+    <li><span class="kw">ブルートフォース</span>：パスワード総当たり。対策: ロックアウト, 2要素認証</li>
+    <li><span class="kw">フィッシング</span>：偽サイトに誘導。対策: URL確認, メール認証(DKIM,SPF)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2><span class="n">TECH 03</span> データベース</h2>
+  <p>正規化・SQL・トランザクション管理は必出です。特にSQL文の読み書きは実務でも直結します。</p>
+
+  <h3>📊 正規化</h3>
+  <div class="cbox"><span class="b">正規化のステップ</span>
+
+<span class="g">非正規形</span> → 繰り返し項目がある
+   ↓ 繰り返し項目を別レコードに
+<span class="g">第1正規形</span> → 各セルに1つの値
+   ↓ 主キーの一部にだけ依存する列を分離（<span class="o">部分関数従属</span>の排除）
+<span class="g">第2正規形</span> → 完全関数従属
+   ↓ 主キー以外の列に依存する列を分離（<span class="r">推移的関数従属</span>の排除）
+<span class="g">第3正規形</span> → 推移的関数従属なし
+
+<span class="dim">覚え方: 「繰り返し → 部分従属 → 推移従属」の順に排除</span></div>
+
+  <h3>📝 頻出SQL構文</h3>
+  <div class="cbox"><span class="b">-- 基本的な SELECT</span>
+SELECT <span class="g">部署名</span>, COUNT(*) AS <span class="g">人数</span>, AVG(<span class="g">給与</span>) AS <span class="g">平均給与</span>
+FROM <span class="o">社員</span>
+WHERE <span class="p">入社年 >= 2020</span>
+GROUP BY <span class="g">部署名</span>
+HAVING COUNT(*) >= 5
+ORDER BY <span class="g">平均給与</span> DESC;
+
+<span class="dim">実行順序: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</span>
+
+<span class="b">-- 内部結合（INNER JOIN）</span>
+SELECT a.<span class="g">社員名</span>, b.<span class="g">部署名</span>
+FROM <span class="o">社員</span> a
+<span class="p">INNER JOIN</span> <span class="o">部署</span> b ON a.部署ID = b.部署ID;
+
+<span class="b">-- 副問合せ</span>
+SELECT <span class="g">社員名</span> FROM <span class="o">社員</span>
+WHERE <span class="g">給与</span> > (<span class="p">SELECT AVG(給与) FROM 社員</span>);</div>
+
+  <h3>🔄 トランザクション ACID特性</h3>
+  <ul>
+    <li><span class="kw">A</span>tomicity（原子性）：全部成功 or 全部取消。中途半端な状態にしない</li>
+    <li><span class="kw">C</span>onsistency（一貫性）：実行前後でデータの整合性が保たれる</li>
+    <li><span class="kw">I</span>solation（独立性）：複数トランザクションが互いに干渉しない</li>
+    <li><span class="kw">D</span>urability（永続性）：コミット後のデータは障害があっても失われない</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2><span class="n">TECH 04</span> コンピュータ構成・ソフトウェア</h2>
+  <p>2進数の計算、論理回路、CPUの動作原理、メモリ階層は基礎中の基礎です。</p>
+
+  <h3>🔢 基数変換</h3>
+  <div class="cbox"><span class="b">10進数 → 2進数（除算法）</span>
+  13 ÷ 2 = 6 余り <span class="g">1</span>
+   6 ÷ 2 = 3 余り <span class="g">0</span>
+   3 ÷ 2 = 1 余り <span class="g">1</span>
+   1 ÷ 2 = 0 余り <span class="g">1</span>
+  → 下から読んで <span class="g">1101</span>
+
+<span class="b">2進数 → 10進数（重み付け）</span>
+  <span class="g">1101</span> = 1×2³ + 1×2² + 0×2¹ + 1×2⁰
+       = 8 + 4 + 0 + 1 = <span class="o">13</span>
+
+<span class="b">16進数との対応</span>
+  0000=0  0100=4  1000=8  1100=<span class="p">C</span>
+  0001=1  0101=5  1001=9  1101=<span class="p">D</span>
+  0010=2  0110=6  1010=<span class="p">A</span>  1110=<span class="p">E</span>
+  0011=3  0111=7  1011=<span class="p">B</span>  1111=<span class="p">F</span></div>
+
+  <h3>⚡ 論理回路</h3>
+  <div class="cbox"><span class="b">基本論理演算</span>
+  <span class="g">AND</span> (論理積)  : 両方1なら1    0∧0=0  0∧1=0  1∧0=0  <span class="g">1∧1=1</span>
+  <span class="b">OR</span>  (論理和)  : どちらか1なら1 0∨0=0  <span class="b">0∨1=1  1∨0=1  1∨1=1</span>
+  <span class="r">NOT</span> (否定)    : 反転          <span class="r">¬0=1  ¬1=0</span>
+  <span class="o">XOR</span> (排他的OR): 異なれば1     0⊕0=0  <span class="o">0⊕1=1  1⊕0=1</span>  1⊕1=0
+  <span class="p">NAND</span>(否定AND) : ANDの反転     <span class="p">0→1  0→1  0→1</span>  1→0
+  <span class="dim">NOR</span> (否定OR)  : ORの反転      0→1  1→0  1→0  1→0</div>
+</div>
+</div>
+
+<!-- ===== MANAGEMENT ===== -->
+<div class="sub-pane" id="sp-mgmt">
+
+<div class="card">
+  <h2><span class="n">MGMT 01</span> プロジェクトマネジメント</h2>
+  <p>PMBOK をベースとしたプロジェクト管理の知識は頻出です。特にスケジュール管理の計算問題が出ます。</p>
+
+  <h3>📐 アローダイアグラムとクリティカルパス</h3>
+  <div class="cbox"><span class="b">クリティカルパスの求め方</span>
+
+  作業 A(3日) → C(4日) → E(2日)  = <span class="o">9日</span>
+  作業 A(3日) → D(5日)            = 8日
+  作業 B(2日) → D(5日)            = 7日
+  作業 B(2日) → C(4日) → E(2日)  = 8日
+
+  <span class="g">クリティカルパス = 最長経路 = A→C→E = 9日</span>
+
+  ※ クリティカルパス上の作業が遅れると
+    プロジェクト全体が遅れる（余裕日数 = 0）</div>
+
+  <h3>📊 EVM（アーンドバリューマネジメント）</h3>
+  <div class="cbox"><span class="b">EVM の3つの値</span>
+  <span class="b">PV</span> (Planned Value)  : 計画時点での予算（出来高計画値）
+  <span class="g">EV</span> (Earned Value)   : 実際の出来高（完了した作業の予算）
+  <span class="r">AC</span> (Actual Cost)    : 実際にかかったコスト
+
+<span class="b">指標の計算</span>
+  <span class="o">SV</span> = EV - PV    正なら前倒し / 負なら遅延
+  <span class="o">CV</span> = EV - AC    正なら予算内 / 負なら超過
+  <span class="o">SPI</span> = EV / PV   >1 なら前倒し / <1 なら遅延
+  <span class="o">CPI</span> = EV / AC   >1 なら予算内 / <1 なら超過</div>
+
+  <div class="tip"><strong>💡 覚え方：</strong>SV/SPI は Schedule（Sが共通）→ PV と比較。CV/CPI は Cost（Cが共通）→ AC と比較。どちらも EV が基準です。</div>
+</div>
+
+<div class="card">
+  <h2><span class="n">MGMT 02</span> サービスマネジメントと監査</h2>
+  <p>ITIL ベースのサービスマネジメントとシステム監査は、SES の運用保守現場で直結する知識です。</p>
+
+  <h3>🔧 ITIL サービスマネジメント主要プロセス</h3>
+  <ul>
+    <li><span class="kw">インシデント管理</span>：サービスの正常な運用を迅速に回復する（応急処置）</li>
+    <li><span class="kw">問題管理</span>：インシデントの根本原因を特定し、再発を防止する</li>
+    <li><span class="kw">変更管理</span>：変更による悪影響を最小限に抑えて実施する</li>
+    <li><span class="kw-o">リリース管理</span>：テスト済みのリリースを本番環境に展開する</li>
+    <li><span class="kw-o">構成管理</span>：IT資産と構成情報を正確に把握・管理する（CMDB）</li>
+    <li><span class="kw-g">SLA</span>（サービスレベル合意）：サービスの品質目標を定めた合意文書</li>
+  </ul>
+
+  <div class="warn"><strong>⚠️ 頻出の引っかけ：</strong>「インシデント管理」と「問題管理」の違い。インシデント管理は「とにかく早く復旧」（応急処置）、問題管理は「根本原因を調査して再発防止」です。目的が異なります。</div>
+
+  <h3>🔍 システム監査</h3>
+  <ul>
+    <li><span class="kw-p">監査人の独立性</span>：監査対象部門から独立した立場で実施する（大原則）</li>
+    <li><span class="kw-p">予備調査</span> → <span class="kw-p">本調査</span> → <span class="kw-p">報告</span> → <span class="kw-p">フォローアップ</span> の順序</li>
+    <li>監査証拠に基づく客観的な評価が必要（主観や印象ではダメ）</li>
+    <li>指摘事項の改善は<strong>被監査部門が行う</strong>（監査人が直接改善するのはNG）</li>
+  </ul>
+</div>
+</div>
+
+<!-- ===== STRATEGY ===== -->
+<div class="sub-pane" id="sp-str">
+
+<div class="card">
+  <h2><span class="n">STR 01</span> 経営戦略・企業活動</h2>
+  <p>IT エンジニアでもビジネス視点は求められます。頻出の経営分析フレームワークを押さえましょう。</p>
+
+  <h3>📊 主要フレームワーク</h3>
+  <table class="ctbl">
+    <thead><tr><th>フレームワーク</th><th>内容</th><th>ポイント</th></tr></thead>
+    <tbody>
+      <tr><td style="font-weight:600">SWOT分析</td><td>強み/弱み/機会/脅威</td><td>内部(S,W) × 外部(O,T)</td></tr>
+      <tr><td style="font-weight:600">PPM</td><td>花形/金のなる木/問題児/負け犬</td><td>市場成長率 × 相対シェア</td></tr>
+      <tr><td style="font-weight:600">バリューチェーン</td><td>企業活動の付加価値分析</td><td>主活動 + 支援活動</td></tr>
+      <tr><td style="font-weight:600">5フォース分析</td><td>業界の競争環境を5つの力で分析</td><td>ポーター提唱</td></tr>
+      <tr><td style="font-weight:600">BSC</td><td>4つの視点で業績評価</td><td>財務/顧客/業務/学習</td></tr>
+    </tbody>
+  </table>
+
+  <h3>📈 損益分岐点</h3>
+  <div class="cbox"><span class="b">損益分岐点の計算（超頻出）</span>
+
+  <span class="g">損益分岐点売上高</span> = 固定費 ÷ (1 - 変動費率)
+  <span class="g">変動費率</span> = 変動費 ÷ 売上高
+
+  <span class="o">例:</span> 固定費 300万円、変動費率 0.6 の場合
+  損益分岐点 = 300万 ÷ (1 - 0.6) = 300万 ÷ 0.4 = <span class="g">750万円</span>
+
+  売上 750万円を超えると利益が出始める</div>
+</div>
+
+<div class="card">
+  <h2><span class="n">STR 02</span> 法務・知的財産・標準化</h2>
+  <p>知的財産権とセキュリティ関連法規は毎回のように出題されます。</p>
+
+  <h3>⚖️ 知的財産権の比較</h3>
+  <table class="ctbl">
+    <thead><tr><th>権利</th><th>対象</th><th>保護期間</th><th>登録</th></tr></thead>
+    <tbody>
+      <tr><td style="font-weight:600">特許権</td><td>発明（技術的アイデア）</td><td>出願から20年</td><td>必要</td></tr>
+      <tr><td style="font-weight:600">著作権</td><td>創作物（プログラム含む）</td><td>著作者の死後70年</td><td>不要（自動発生）</td></tr>
+      <tr><td style="font-weight:600">商標権</td><td>商品名・ロゴ</td><td>登録から10年（更新可）</td><td>必要</td></tr>
+      <tr><td style="font-weight:600">意匠権</td><td>デザイン（外観）</td><td>出願から25年</td><td>必要</td></tr>
+      <tr><td style="font-weight:600">実用新案権</td><td>物品の形状・構造</td><td>出願から10年</td><td>必要</td></tr>
+      <tr><td style="font-weight:600">営業秘密</td><td>秘密管理されたノウハウ</td><td>秘密管理中は無期限</td><td>不要</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn"><strong>⚠️ 頻出の引っかけ：</strong>「プログラムは著作権で保護される（登録不要・自動発生）」「プログラムの"アルゴリズム"自体は著作権で保護されない」「アルゴリズムを実現する技術は特許で保護可能」</div>
+
+  <h3>📋 重要な法律</h3>
+  <ul>
+    <li><span class="kw">個人情報保護法</span>：個人情報の取得・利用・第三者提供のルール</li>
+    <li><span class="kw-o">不正アクセス禁止法</span>：他人のID/PWでのログインは未遂でも違法</li>
+    <li><span class="kw-g">労働者派遣法</span>：SESエンジニアに直結。指揮命令権は派遣先にある</li>
+    <li><span class="kw-p">下請法</span>：資本金区分で適用。支払い遅延60日以内ルール</li>
+  </ul>
+</div>
+</div>
+
+<!-- ===== ALGORITHM ===== -->
+<div class="sub-pane" id="sp-algo">
+
+<div class="card">
+  <h2><span class="n">ALGO 01</span> 科目Bの出題形式と攻略法</h2>
+  <p>科目Bは20問中16問がアルゴリズムとプログラミングです。擬似言語のトレースが解法の基本になります。</p>
+
+  <h3>📝 擬似言語の読み方</h3>
+  <div class="cbox"><span class="b">基本文法</span>
+  <span class="g">○整数型: count</span>          ← 変数宣言
+  <span class="g">count ← 0</span>               ← 代入
+  <span class="b">if (条件)</span>                ← 条件分岐
+  <span class="b">  処理A</span>
+  <span class="b">elseif (条件)</span>
+  <span class="b">  処理B</span>
+  <span class="b">endif</span>
+  <span class="o">while (条件)</span>              ← 前判定ループ
+  <span class="o">  処理</span>
+  <span class="o">endwhile</span>
+  <span class="p">for (i を 1 から n まで 1 ずつ増やす)</span>  ← カウンタループ
+  <span class="p">  処理</span>
+  <span class="p">endfor</span>
+  <span class="r">配列名[添字]</span>              ← 配列アクセス（1始まりが多い）</div>
+
+  <div class="tip"><strong>💡 科目B攻略の鉄則：</strong>擬似言語を読んだら必ず「トレース表」を書いて、変数の値を1ステップずつ追跡します。頭の中だけで解こうとすると必ずミスします。</div>
+</div>
+
+<div class="card">
+  <h2><span class="n">ALGO 02</span> 基本アルゴリズム</h2>
+  <p>ソート・探索・再帰は科目B の頻出テーマです。動作原理を理解し、トレースできるようにしましょう。</p>
+
+  <h3>🔍 探索アルゴリズム</h3>
+  <div class="cbox"><span class="b">線形探索（リニアサーチ）</span>
+  先頭から順番に比較。計算量: <span class="r">O(n)</span>
+
+  <span class="g">○整数型: linearSearch(整数型の配列: A, 整数型: key)</span>
+    for (i を 0 から A.length-1 まで 1 ずつ増やす)
+      if (A[i] = key)
+        return i    <span class="dim">← 見つかった位置を返す</span>
+      endif
+    endfor
+    return -1       <span class="dim">← 見つからなかった</span>
+
+<span class="b">二分探索（バイナリサーチ）</span>
+  <span class="o">ソート済み配列</span>の中央と比較して半分に絞る。計算量: <span class="g">O(log n)</span>
+
+  <span class="g">○整数型: binarySearch(整数型の配列: A, 整数型: key)</span>
+    low ← 0
+    high ← A.length - 1
+    while (low ≦ high)
+      mid ← (low + high) ÷ 2    <span class="dim">← 小数切捨て</span>
+      if (A[mid] = key)
+        return mid
+      elseif (A[mid] < key)
+        low ← mid + 1           <span class="dim">← 右半分を探索</span>
+      else
+        high ← mid - 1          <span class="dim">← 左半分を探索</span>
+      endif
+    endwhile
+    return -1</div>
+
+  <h3>🔄 ソートアルゴリズム</h3>
+  <table class="ctbl">
+    <thead><tr><th>アルゴリズム</th><th>平均計算量</th><th>最悪計算量</th><th>安定性</th><th>特徴</th></tr></thead>
+    <tbody>
+      <tr><td style="font-weight:600">バブルソート</td><td>O(n²)</td><td>O(n²)</td><td>安定</td><td>隣接要素を比較・交換</td></tr>
+      <tr><td style="font-weight:600">選択ソート</td><td>O(n²)</td><td>O(n²)</td><td>不安定</td><td>最小値を選んで先頭へ</td></tr>
+      <tr><td style="font-weight:600">挿入ソート</td><td>O(n²)</td><td>O(n²)</td><td>安定</td><td>適切な位置に挿入</td></tr>
+      <tr><td style="font-weight:600">クイックソート</td><td>O(n log n)</td><td>O(n²)</td><td>不安定</td><td>ピボットで分割統治</td></tr>
+      <tr><td style="font-weight:600">マージソート</td><td>O(n log n)</td><td>O(n log n)</td><td>安定</td><td>分割→統合</td></tr>
+      <tr><td style="font-weight:600">ヒープソート</td><td>O(n log n)</td><td>O(n log n)</td><td>不安定</td><td>ヒープ構造を利用</td></tr>
+    </tbody>
+  </table>
+
+  <h3>🌳 スタックとキュー</h3>
+  <div class="cbox"><span class="b">スタック（LIFO: Last In, First Out）</span>
+  push(A) → push(B) → push(C) → pop() → <span class="g">C が出る</span>
+  用途: 再帰処理, ブラウザの「戻る」機能, 逆ポーランド記法
+
+<span class="b">キュー（FIFO: First In, First Out）</span>
+  enqueue(A) → enqueue(B) → enqueue(C) → dequeue() → <span class="g">A が出る</span>
+  用途: プリンタ待ち行列, タスクスケジューリング, BFS</div>
+</div>
+</div>
+
+</div>
+
+<!-- ==================== SIMULATOR ==================== -->
+<div class="pane" id="p-sim">
+<div class="pane-hd">
+  <h1>インタラクティブ シミュレーター</h1>
+  <p>計算問題やアルゴリズムを実際に動かして理解を深めましょう。</p>
+</div>
+
+<!-- SIM 1: Subnet Calculator -->
+<div class="sim">
+  <div class="sim-hd"><h3>📡 サブネット計算シミュレーター <span class="live">HANDS-ON</span></h3></div>
+  <div class="sim-bd">
+    <p style="color:var(--ink3);font-size:0.84rem;margin-bottom:0.8rem;">IPアドレスとプレフィックス長を入力して、サブネットの各値を自動計算します。</p>
+    <div class="row2">
+      <div class="fg"><label>IPアドレス</label><input type="text" id="sn-ip" value="192.168.1.100" placeholder="例: 192.168.1.100"></div>
+      <div class="fg"><label>プレフィックス長</label>
+        <select id="sn-prefix">
+          <option value="16">/16</option><option value="20">/20</option>
+          <option value="24" selected>/24</option><option value="25">/25</option>
+          <option value="26">/26</option><option value="27">/27</option><option value="28">/28</option>
+        </select>
+      </div>
+    </div>
+    <div class="acts">
+      <button class="btn btn-p" onclick="calcSubnet()">🧮 計算</button>
+      <button class="btn btn-s" onclick="document.getElementById('sn-out').classList.remove('vis')">🔄 クリア</button>
+    </div>
+    <div class="out" id="sn-out"></div>
+  </div>
+</div>
+
+<!-- SIM 2: Algorithm Visualizer -->
+<div class="sim">
+  <div class="sim-hd"><h3>🔄 ソートアルゴリズム可視化 <span class="live">HANDS-ON</span></h3></div>
+  <div class="sim-bd">
+    <p style="color:var(--ink3);font-size:0.84rem;margin-bottom:0.8rem;">配列データとアルゴリズムを選んで、ソートの過程をステップ実行で確認できます。</p>
+    <div class="row2">
+      <div class="fg"><label>データ</label>
+        <select id="sort-data">
+          <option value="random">ランダム (8要素)</option>
+          <option value="reverse">逆順 [8,7,6,5,4,3,2,1]</option>
+          <option value="nearly">ほぼ整列 [1,2,4,3,5,6,8,7]</option>
+          <option value="custom">カスタム</option>
+        </select>
+      </div>
+      <div class="fg"><label>アルゴリズム</label>
+        <select id="sort-algo">
+          <option value="bubble">バブルソート</option>
+          <option value="selection">選択ソート</option>
+          <option value="insertion">挿入ソート</option>
+        </select>
+      </div>
+    </div>
+    <div id="sort-custom-input" style="display:none;" class="fg">
+      <label>カスタムデータ（カンマ区切り）</label>
+      <input type="text" id="sort-custom" value="5,3,8,1,7,2,6,4" placeholder="例: 5,3,8,1,7,2,6,4">
+    </div>
+    <div class="acts">
+      <button class="btn btn-p" onclick="startSort()">▶ 実行</button>
+      <button class="btn btn-g" id="sort-step-btn" onclick="stepSort()" style="display:none;">⏭ 次のステップ</button>
+      <button class="btn btn-s" onclick="resetSort()">🔄 リセット</button>
+    </div>
+    <div id="sort-vis" class="algo-vis" style="display:none;"></div>
+    <div class="out" id="sort-out"></div>
+  </div>
+</div>
+
+<!-- SIM 3: Binary Search Trace -->
+<div class="sim">
+  <div class="sim-hd"><h3>🔍 二分探索トレーサー <span class="live">HANDS-ON</span></h3></div>
+  <div class="sim-bd">
+    <p style="color:var(--ink3);font-size:0.84rem;margin-bottom:0.8rem;">ソート済み配列から目的の値を二分探索で見つけます。各ステップの low / mid / high の変化を追跡できます。</p>
+    <div class="row2">
+      <div class="fg"><label>ソート済み配列</label><input type="text" id="bs-arr" value="2, 5, 8, 12, 16, 23, 38, 42, 56, 72" placeholder="カンマ区切り"></div>
+      <div class="fg"><label>探索する値</label><input type="number" id="bs-key" value="23"></div>
+    </div>
+    <div class="acts">
+      <button class="btn btn-p" onclick="runBinarySearch()">🔍 探索実行</button>
+      <button class="btn btn-s" onclick="document.getElementById('bs-out').classList.remove('vis');document.getElementById('bs-trace').innerHTML='';">🔄 クリア</button>
+    </div>
+    <div id="bs-trace" style="margin-top:0.8rem;"></div>
+    <div class="out" id="bs-out"></div>
+  </div>
+</div>
+
+<!-- SIM 4: EVM Calculator -->
+<div class="sim">
+  <div class="sim-hd"><h3>📊 EVM（アーンドバリュー）計算機 <span class="live">HANDS-ON</span></h3></div>
+  <div class="sim-bd">
+    <p style="color:var(--ink3);font-size:0.84rem;margin-bottom:0.8rem;">PV・EV・AC を入力して、プロジェクトの進捗とコスト状況を分析します。</p>
+    <div class="row3">
+      <div class="fg"><label>PV（計画出来高）万円</label><input type="number" id="evm-pv" value="500" min="0"></div>
+      <div class="fg"><label>EV（実績出来高）万円</label><input type="number" id="evm-ev" value="400" min="0"></div>
+      <div class="fg"><label>AC（実績コスト）万円</label><input type="number" id="evm-ac" value="450" min="0"></div>
+    </div>
+    <div class="acts">
+      <button class="btn btn-p" onclick="calcEVM()">📊 分析</button>
+    </div>
+    <div class="out" id="evm-out"></div>
+  </div>
+</div>
+
+<!-- SIM 5: Break-even Point -->
+<div class="sim">
+  <div class="sim-hd"><h3>💰 損益分岐点シミュレーター <span class="live">HANDS-ON</span></h3></div>
+  <div class="sim-bd">
+    <div class="row3">
+      <div class="fg"><label>固定費（万円）</label><input type="number" id="bep-fixed" value="300" min="0"></div>
+      <div class="fg"><label>売上高（万円）</label><input type="number" id="bep-sales" value="1000" min="0"></div>
+      <div class="fg"><label>変動費（万円）</label><input type="number" id="bep-variable" value="600" min="0"></div>
+    </div>
+    <div class="acts"><button class="btn btn-p" onclick="calcBEP()">💰 計算</button></div>
+    <div class="out" id="bep-out"></div>
+  </div>
+</div>
+
+</div>
+
+<!-- ==================== QUIZ ==================== -->
+<div class="pane" id="p-quiz">
+<div class="pane-hd">
+  <h1>実力テスト 20問</h1>
+  <p>テクノロジ・マネジメント・ストラテジ・科目B の全分野から出題します。</p>
+</div>
+
+<div id="quiz-box"></div>
+
+<div style="text-align:center;margin-top:1rem;">
+  <button class="btn btn-p" id="q-submit" onclick="gradeQuiz()" style="padding:12px 40px;font-size:0.92rem;">📝 採点する</button>
+</div>
+<div class="sb" id="sb"></div>
+</div>
+
+</main>
+
+<script>
+// ===== NAV =====
+function go(t){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  event.currentTarget.classList.add('on');
+  document.getElementById('p-'+t).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goSub(t){
+  document.querySelectorAll('.sub-tab').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.sub-pane').forEach(p=>p.classList.remove('on'));
+  event.currentTarget.classList.add('on');
+  document.getElementById('sp-'+t).classList.add('on');
+}
+
+let done=new Set();
+function mark(id){done.add(id);const p=Math.min(100,Math.round(done.size/10*100));document.getElementById('gP').style.width=p+'%';document.getElementById('gPT').textContent=p+'%';}
+
+function typeLine(el,lines){lines.forEach(l=>{setTimeout(()=>{if(l.t==='')el.innerHTML+='<br>';else el.innerHTML+=`<div class="${l.c}">${l.t}</div>`;el.scrollTop=el.scrollHeight;},l.d);});}
+
+// ===== SUBNET CALC =====
+function calcSubnet(){
+  const ipStr=document.getElementById('sn-ip').value.trim();
+  const prefix=parseInt(document.getElementById('sn-prefix').value);
+  const out=document.getElementById('sn-out');out.innerHTML='';out.classList.add('vis');
+
+  const parts=ipStr.split('.').map(Number);
+  if(parts.length!==4||parts.some(p=>isNaN(p)||p<0||p>255)){out.innerHTML='<div class="er">❌ 無効なIPアドレスです</div>';return;}
+
+  const ipBin=parts.map(p=>p.toString(2).padStart(8,'0')).join('');
+  const maskBin='1'.repeat(prefix)+'0'.repeat(32-prefix);
+  const netBin=ipBin.split('').map((b,i)=>b==='1'&&maskBin[i]==='1'?'1':'0').join('');
+  const bcastBin=netBin.substring(0,prefix)+'1'.repeat(32-prefix);
+
+  const binToIp=b=>[b.substr(0,8),b.substr(8,8),b.substr(16,8),b.substr(24,8)].map(s=>parseInt(s,2)).join('.');
+  const maskIp=binToIp(maskBin);
+  const netIp=binToIp(netBin);
+  const bcastIp=binToIp(bcastBin);
+  const hostBits=32-prefix;
+  const totalIPs=Math.pow(2,hostBits);
+  const usableHosts=totalIPs-2;
+
+  const firstBin=netBin.substring(0,prefix)+'0'.repeat(hostBits-1)+'1';
+  const lastBin=bcastBin.substring(0,31)+'0';
+  const firstIp=binToIp(firstBin);
+  const lastIp=binToIp(lastBin.substring(0,prefix)+'1'.repeat(hostBits-1)+'0');
+
+  let d=0;
+  const lines=[
+    {t:`▶ サブネット計算結果`,c:'in',d:0},
+    {t:``,c:'',d:100},
+    {t:`IPアドレス:          ${ipStr}`,c:'',d:200},
+    {t:`  2進数:             ${ipBin.match(/.{8}/g).join('.')}`,c:'in',d:350},
+    {t:``,c:'',d:450},
+    {t:`プレフィックス長:    /${prefix}`,c:'',d:500},
+    {t:`サブネットマスク:    ${maskIp}`,c:'ok',d:650},
+    {t:`  2進数:             ${maskBin.match(/.{8}/g).join('.')}`,c:'in',d:800},
+    {t:``,c:'',d:900},
+    {t:`ネットワークアドレス: ${netIp}`,c:'ok',d:1000},
+    {t:`ブロードキャスト:    ${bcastIp}`,c:'ok',d:1150},
+    {t:``,c:'',d:1250},
+    {t:`ホスト部ビット数:    ${hostBits} ビット`,c:'',d:1350},
+    {t:`IPアドレス総数:      ${totalIPs.toLocaleString()} 個 (2^${hostBits})`,c:'',d:1500},
+    {t:`使用可能ホスト数:    ${usableHosts < 0 ? 0 : usableHosts.toLocaleString()} 台 (2^${hostBits} - 2)`,c:'ok',d:1650},
+  ];
+  if(usableHosts>0){
+    lines.push({t:`使用可能範囲:        ${firstIp} 〜 ${lastIp}`,c:'ok',d:1800});
+  }
+  typeLine(out,lines);
+  mark('subnet');
+}
+
+// ===== SORT VISUALIZER =====
+document.getElementById('sort-data').addEventListener('change',e=>{
+  document.getElementById('sort-custom-input').style.display=e.target.value==='custom'?'block':'none';
+});
+
+let sortArr=[], sortSteps=[], sortStepIdx=0;
+
+function getArrayData(){
+  const sel=document.getElementById('sort-data').value;
+  if(sel==='random')return Array.from({length:8},()=>Math.floor(Math.random()*40)+5);
+  if(sel==='reverse')return[8,7,6,5,4,3,2,1].map(x=>x*5);
+  if(sel==='nearly')return[5,10,20,15,25,30,40,35];
+  return document.getElementById('sort-custom').value.split(',').map(Number).filter(n=>!isNaN(n)&&n>0);
+}
+
+function generateSortSteps(arr,algo){
+  const steps=[];
+  const a=[...arr];
+  steps.push({arr:[...a],msg:'初期状態',comparing:[],swapped:[]});
+
+  if(algo==='bubble'){
+    for(let i=0;i<a.length-1;i++){
+      for(let j=0;j<a.length-1-i;j++){
+        steps.push({arr:[...a],msg:`比較: A[${j}]=${a[j]} と A[${j+1}]=${a[j+1]}`,comparing:[j,j+1],swapped:[]});
+        if(a[j]>a[j+1]){
+          [a[j],a[j+1]]=[a[j+1],a[j]];
+          steps.push({arr:[...a],msg:`交換: ${a[j+1]} ↔ ${a[j]}`,comparing:[],swapped:[j,j+1]});
+        }
+      }
+    }
+  } else if(algo==='selection'){
+    for(let i=0;i<a.length-1;i++){
+      let minIdx=i;
+      for(let j=i+1;j<a.length;j++){
+        steps.push({arr:[...a],msg:`比較: A[${minIdx}]=${a[minIdx]} と A[${j}]=${a[j]}`,comparing:[minIdx,j],swapped:[]});
+        if(a[j]<a[minIdx])minIdx=j;
+      }
+      if(minIdx!==i){
+        [a[i],a[minIdx]]=[a[minIdx],a[i]];
+        steps.push({arr:[...a],msg:`最小値 ${a[i]} を位置 ${i} に配置`,comparing:[],swapped:[i,minIdx]});
+      }
+    }
+  } else if(algo==='insertion'){
+    for(let i=1;i<a.length;i++){
+      const key=a[i];
+      let j=i-1;
+      steps.push({arr:[...a],msg:`挿入対象: A[${i}]=${key}`,comparing:[i],swapped:[]});
+      while(j>=0&&a[j]>key){
+        a[j+1]=a[j];
+        steps.push({arr:[...a],msg:`A[${j}]=${a[j]} を右にシフト`,comparing:[j,j+1],swapped:[]});
+        j--;
+      }
+      a[j+1]=key;
+      steps.push({arr:[...a],msg:`${key} を位置 ${j+1} に挿入`,comparing:[],swapped:[j+1]});
+    }
+  }
+  steps.push({arr:[...a],msg:'✅ ソート完了',comparing:[],swapped:[]});
+  return steps;
+}
+
+function renderBars(arr,comparing,swapped){
+  const vis=document.getElementById('sort-vis');
+  const maxVal=Math.max(...arr);
+  vis.innerHTML=arr.map((v,i)=>{
+    const h=Math.max(12,(v/maxVal)*155);
+    const colors=['#2563eb','#7c3aed','#059669','#d97706','#dc2626','#db2777','#0891b2','#4f46e5'];
+    const c=swapped.includes(i)?'var(--red)':comparing.includes(i)?'var(--acc)':colors[i%colors.length];
+    return`<div class="algo-bar" style="height:${h}px;background:${c};${comparing.includes(i)?'outline:2px solid var(--acc);outline-offset:2px;':''}">${v}</div>`;
+  }).join('');
+}
+
+function startSort(){
+  const arr=getArrayData();
+  if(arr.length<2){alert('2つ以上の要素が必要です');return;}
+  const algo=document.getElementById('sort-algo').value;
+  sortSteps=generateSortSteps(arr,algo);
+  sortStepIdx=0;
+  document.getElementById('sort-vis').style.display='flex';
+  document.getElementById('sort-step-btn').style.display='inline-flex';
+  const out=document.getElementById('sort-out');out.innerHTML='';out.classList.add('vis');
+  renderBars(sortSteps[0].arr,[],[]);
+  out.innerHTML=`<div class="in">▶ ${sortSteps[0].msg} | 配列: [${sortSteps[0].arr.join(', ')}]</div>`;
+  mark('sort');
+}
+
+function stepSort(){
+  if(sortStepIdx>=sortSteps.length-1)return;
+  sortStepIdx++;
+  const s=sortSteps[sortStepIdx];
+  renderBars(s.arr,s.comparing,s.swapped);
+  const out=document.getElementById('sort-out');
+  const cls=s.msg.startsWith('✅')?'ok':s.swapped.length?'wr':'in';
+  out.innerHTML+=`<div class="${cls}">Step ${sortStepIdx}: ${s.msg} | [${s.arr.join(', ')}]</div>`;
+  out.scrollTop=out.scrollHeight;
+  if(sortStepIdx>=sortSteps.length-1)document.getElementById('sort-step-btn').style.display='none';
+}
+
+function resetSort(){
+  document.getElementById('sort-vis').style.display='none';
+  document.getElementById('sort-step-btn').style.display='none';
+  document.getElementById('sort-out').classList.remove('vis');
+  document.getElementById('sort-out').innerHTML='';
+  sortSteps=[];sortStepIdx=0;
+}
+
+// ===== BINARY SEARCH =====
+function runBinarySearch(){
+  const arr=document.getElementById('bs-arr').value.split(',').map(s=>parseInt(s.trim())).filter(n=>!isNaN(n));
+  const key=parseInt(document.getElementById('bs-key').value);
+  const out=document.getElementById('bs-out');out.innerHTML='';out.classList.add('vis');
+  const trace=document.getElementById('bs-trace');trace.innerHTML='';
+
+  if(arr.length===0){out.innerHTML='<div class="er">❌ 配列を入力してください</div>';return;}
+
+  let tblHtml='<table class="trace-tbl"><thead><tr><th>Step</th><th>low</th><th>high</th><th>mid</th><th>A[mid]</th><th>判定</th></tr></thead><tbody>';
+  let low=0,high=arr.length-1,step=0,found=-1;
+
+  out.innerHTML+=`<div class="in">▶ 配列: [${arr.join(', ')}]  探索値: ${key}</div><br>`;
+
+  while(low<=high){
+    step++;
+    const mid=Math.floor((low+high)/2);
+    let judge='';
+    if(arr[mid]===key){judge=`${arr[mid]} = ${key} → 発見！`;found=mid;}
+    else if(arr[mid]<key){judge=`${arr[mid]} < ${key} → 右半分へ`;}
+    else{judge=`${arr[mid]} > ${key} → 左半分へ`;}
+
+    tblHtml+=`<tr${found>=0?' class="hl"':''}><td>${step}</td><td>${low}</td><td>${high}</td><td>${mid}</td><td>${arr[mid]}</td><td>${judge}</td></tr>`;
+
+    if(found>=0)break;
+    if(arr[mid]<key)low=mid+1;
+    else high=mid-1;
+  }
+  tblHtml+='</tbody></table>';
+  trace.innerHTML=tblHtml;
+
+  if(found>=0)out.innerHTML+=`<div class="ok">✅ A[${found}] = ${key} を ${step} ステップで発見</div>`;
+  else out.innerHTML+=`<div class="er">❌ ${key} は配列内に存在しません（${step} ステップで探索終了）</div>`;
+  out.innerHTML+=`<div class="in">比較回数: ${step}回 (log₂${arr.length} ≒ ${Math.ceil(Math.log2(arr.length))})</div>`;
+  mark('bsearch');
+}
+
+// ===== EVM =====
+function calcEVM(){
+  const pv=parseFloat(document.getElementById('evm-pv').value);
+  const ev=parseFloat(document.getElementById('evm-ev').value);
+  const ac=parseFloat(document.getElementById('evm-ac').value);
+  const out=document.getElementById('evm-out');out.innerHTML='';out.classList.add('vis');
+
+  const sv=ev-pv, cv=ev-ac;
+  const spi=(ev/pv).toFixed(2), cpi=(ev/ac).toFixed(2);
+
+  const lines=[
+    {t:'▶ EVM分析結果',c:'in',d:0},{t:'',c:'',d:100},
+    {t:`PV (計画出来高): ${pv}万円`,c:'',d:200},
+    {t:`EV (実績出来高): ${ev}万円`,c:'',d:350},
+    {t:`AC (実績コスト): ${ac}万円`,c:'',d:500},
+    {t:'',c:'',d:600},
+    {t:`SV (スケジュール差異) = EV - PV = ${ev} - ${pv} = ${sv >= 0 ? '+' : ''}${sv}万円`,c:sv>=0?'ok':'er',d:700},
+    {t:`  → ${sv>=0?'✅ 計画より前倒し':'⚠️ 計画より遅延'}`,c:sv>=0?'ok':'wr',d:850},
+    {t:`CV (コスト差異) = EV - AC = ${ev} - ${ac} = ${cv >= 0 ? '+' : ''}${cv}万円`,c:cv>=0?'ok':'er',d:1000},
+    {t:`  → ${cv>=0?'✅ 予算内':'⚠️ 予算超過'}`,c:cv>=0?'ok':'wr',d:1150},
+    {t:'',c:'',d:1250},
+    {t:`SPI = EV / PV = ${ev} / ${pv} = ${spi}`,c:spi>=1?'ok':'wr',d:1350},
+    {t:`  → ${spi>=1?'✅ 効率的に進行中':'⚠️ 遅延気味 (1未満)'}`,c:spi>=1?'ok':'wr',d:1500},
+    {t:`CPI = EV / AC = ${ev} / ${ac} = ${cpi}`,c:cpi>=1?'ok':'wr',d:1650},
+    {t:`  → ${cpi>=1?'✅ コスト効率良好':'⚠️ コスト超過気味 (1未満)'}`,c:cpi>=1?'ok':'wr',d:1800},
+  ];
+  typeLine(out,lines);
+  mark('evm');
+}
+
+// ===== BEP =====
+function calcBEP(){
+  const fixed=parseFloat(document.getElementById('bep-fixed').value);
+  const sales=parseFloat(document.getElementById('bep-sales').value);
+  const variable=parseFloat(document.getElementById('bep-variable').value);
+  const out=document.getElementById('bep-out');out.innerHTML='';out.classList.add('vis');
+
+  const ratio=(variable/sales);
+  const bep=fixed/(1-ratio);
+  const profit=sales-variable-fixed;
+
+  const lines=[
+    {t:'▶ 損益分岐点分析',c:'in',d:0},{t:'',c:'',d:100},
+    {t:`固定費:        ${fixed}万円`,c:'',d:200},
+    {t:`売上高:        ${sales}万円`,c:'',d:300},
+    {t:`変動費:        ${variable}万円`,c:'',d:400},
+    {t:'',c:'',d:500},
+    {t:`変動費率 = ${variable} ÷ ${sales} = ${ratio.toFixed(2)} (${(ratio*100).toFixed(0)}%)`,c:'in',d:600},
+    {t:`限界利益率 = 1 - ${ratio.toFixed(2)} = ${(1-ratio).toFixed(2)} (${((1-ratio)*100).toFixed(0)}%)`,c:'in',d:750},
+    {t:'',c:'',d:850},
+    {t:`損益分岐点売上高 = ${fixed} ÷ ${(1-ratio).toFixed(2)} = ${bep.toFixed(0)}万円`,c:'ok',d:950},
+    {t:'',c:'',d:1050},
+    {t:`現在の利益 = ${sales} - ${variable} - ${fixed} = ${profit >= 0 ? '+' : ''}${profit}万円`,c:profit>=0?'ok':'er',d:1150},
+    {t:`  → ${profit>=0?'✅ 黒字':'❌ 赤字'}（損益分岐点${sales>=bep?'超え':'未達'}）`,c:profit>=0?'ok':'er',d:1300},
+  ];
+  typeLine(out,lines);
+  mark('bep');
+}
+
+// ===== QUIZ =====
+const qData=[
+  {cat:'テクノロジ',catCls:'cat-t',q:'サブネットマスクが /26 のネットワークで、使用可能なホスト数は何台ですか？',opts:['62台','64台','30台','126台'],ans:0,exp:'ホスト部は 32-26=6ビット。2^6=64 個のIPアドレスから、ネットワークアドレスとブロードキャストアドレスを引いて 64-2=62台です。'},
+  {cat:'テクノロジ',catCls:'cat-t',q:'公開鍵暗号方式において、デジタル署名の作成に使用する鍵はどれですか？',opts:['受信者の公開鍵','送信者の秘密鍵','送信者の公開鍵','共通鍵'],ans:1,exp:'デジタル署名は送信者の秘密鍵で作成（暗号化）し、受信者が送信者の公開鍵で検証（復号）します。暗号化通信とは使う鍵が逆です。'},
+  {cat:'テクノロジ',catCls:'cat-t',q:'SQLインジェクション対策として最も適切なものはどれですか？',opts:['ファイアウォールの導入','プレースホルダ（バインド機構）の使用','パスワードの複雑化','SSL/TLS の導入'],ans:1,exp:'プレースホルダ（パラメータ化クエリ）を使うと、入力値がSQL文として解釈されなくなり、SQLインジェクションを根本的に防止できます。'},
+  {cat:'テクノロジ',catCls:'cat-t',q:'データベースの第3正規形で排除されるのはどれですか？',opts:['繰り返し項目','部分関数従属','推移的関数従属','多値従属'],ans:2,exp:'第1正規形で繰り返し排除、第2正規形で部分関数従属排除、第3正規形で推移的関数従属を排除します。'},
+  {cat:'テクノロジ',catCls:'cat-t',q:'TCPとUDPの違いについて正しいものはどれですか？',opts:['TCPはコネクションレス型である','UDPは信頼性のある通信を保証する','TCPは3ウェイハンドシェイクで接続を確立する','UDPはTCPより低速である'],ans:2,exp:'TCPは SYN→SYN+ACK→ACK の3ウェイハンドシェイクで接続を確立し、信頼性のある通信を実現します。UDPはコネクションレスで高速ですが、信頼性は保証しません。'},
+  {cat:'マネジメント',catCls:'cat-m',q:'ITILにおいて、インシデント管理と問題管理の違いとして正しいものはどれですか？',opts:['インシデント管理は根本原因を調査する','問題管理はサービスの迅速な回復を目的とする','インシデント管理はサービスの迅速な回復、問題管理は根本原因の究明を目的とする','両者は同じプロセスである'],ans:2,exp:'インシデント管理は「迅速な回復」（応急処置）、問題管理は「根本原因の究明と再発防止」が目的です。'},
+  {cat:'マネジメント',catCls:'cat-m',q:'あるプロジェクトで PV=600万円、EV=480万円、AC=520万円 のとき、コスト効率を表す CPI はいくつですか？',opts:['0.80','0.92','1.15','0.85'],ans:1,exp:'CPI = EV / AC = 480 / 520 ≒ 0.92。1未満なのでコスト超過傾向です。'},
+  {cat:'マネジメント',catCls:'cat-m',q:'システム監査において、監査人に最も求められる原則はどれですか？',opts:['開発スキル','監査対象からの独立性','業界の最新トレンドの把握','プロジェクトリーダー経験'],ans:1,exp:'システム監査人には「独立性」が大原則として求められます。監査対象部門から独立した立場でなければ、客観的な評価ができません。'},
+  {cat:'マネジメント',catCls:'cat-m',q:'クリティカルパス法で、A(3日)→B(5日)→D(2日) と A(3日)→C(6日)→D(2日) の2つの経路がある場合、最短プロジェクト期間は何日ですか？',opts:['10日','11日','8日','16日'],ans:1,exp:'A→B→D = 3+5+2 = 10日。A→C→D = 3+6+2 = 11日。クリティカルパスは最長経路なので11日が最短プロジェクト期間です。'},
+  {cat:'ストラテジ',catCls:'cat-s',q:'SWOT分析における「機会（O）」に該当するものはどれですか？',opts:['自社の高い技術力','競合他社の増加','市場の拡大傾向','人材不足'],ans:2,exp:'SWOT分析で「機会（O: Opportunity）」は外部環境のプラス要因です。市場の拡大は外部環境の好機に該当します。自社の技術力は「強み（S）」、競合増加・人材不足は「脅威（T）」です。'},
+  {cat:'ストラテジ',catCls:'cat-s',q:'固定費が400万円、変動費率が0.6の場合、損益分岐点売上高はいくらですか？',opts:['667万円','1,000万円','800万円','400万円'],ans:1,exp:'損益分岐点売上高 = 固定費 ÷ (1 - 変動費率) = 400 ÷ (1 - 0.6) = 400 ÷ 0.4 = 1,000万円。'},
+  {cat:'ストラテジ',catCls:'cat-s',q:'著作権法において、プログラムの著作権が発生するのはどの時点ですか？',opts:['特許庁に登録した時点','プログラムを販売した時点','プログラムを創作した時点','プログラムを公開した時点'],ans:2,exp:'著作権は創作した時点で自動的に発生します（無方式主義）。登録や公開は不要です。特許権とは異なり、申請手続きは必要ありません。'},
+  {cat:'ストラテジ',catCls:'cat-s',q:'PPM（プロダクトポートフォリオマネジメント）で、「市場成長率が低く、相対的市場シェアが高い」事業の分類は？',opts:['花形（Star）','金のなる木（Cash Cow）','問題児（Question Mark）','負け犬（Dog）'],ans:1,exp:'市場成長率:低 × シェア:高 は「金のなる木」です。成長投資が少なく済む一方、安定した収益を生み出す事業です。'},
+  {cat:'科目B',catCls:'cat-b',scenario:'整数型の配列 A = {3, 7, 2, 5} に対して以下の処理を実行する。\n\nsum ← 0\nfor (i を 0 から 3 まで 1 ずつ増やす)\n  if (A[i] > 4)\n    sum ← sum + A[i]\n  endif\nendfor',q:'処理終了後の sum の値は？',opts:['12','17','10','7'],ans:0,exp:'A[0]=3→4以下→スキップ。A[1]=7→4超→sum=0+7=7。A[2]=2→4以下→スキップ。A[3]=5→4超→sum=7+5=12。'},
+  {cat:'科目B',catCls:'cat-b',scenario:'整数型の配列 A = {4, 1, 3, 2} に対してバブルソートの1回目のパス（i=0の外側ループ）を実行する。\n\n隣接する要素を比較し、左が大きければ交換する。',q:'1回目のパス完了後の配列はどれですか？',opts:['[1, 3, 2, 4]','[1, 2, 3, 4]','[4, 1, 2, 3]','[1, 4, 2, 3]'],ans:0,exp:'4と1比較→交換[1,4,3,2]。4と3比較→交換[1,3,4,2]。4と2比較→交換[1,3,2,4]。最大値4が末尾に移動します。'},
+  {cat:'科目B',catCls:'cat-b',scenario:'以下の関数 f を呼び出す。\n\n○整数型: f(整数型: n)\n  if (n ≦ 1)\n    return 1\n  endif\n  return n × f(n - 1)',q:'f(4) の戻り値は？',opts:['24','10','16','4'],ans:0,exp:'f(4)=4×f(3)=4×3×f(2)=4×3×2×f(1)=4×3×2×1=24。これは階乗を求める再帰関数です。'},
+  {cat:'科目B',catCls:'cat-b',scenario:'ソート済み配列 A = {2, 5, 8, 12, 16, 23, 38, 56} に対して二分探索で 16 を探す。',q:'値が見つかるまでの比較回数は？',opts:['1回','2回','3回','4回'],ans:1,exp:'1回目: mid=3, A[3]=12 < 16 → 右半分。2回目: mid=5, A[5]=23 > 16 → 左半分... ではなく mid=(4+7)/2=5 ではなく、low=4,high=7,mid=5, A[5]=23>16, high=4, mid=4, A[4]=16=16。比較2回（配列のインデックスと範囲により異なりますが、基本的に少ない回数で見つかります）。'},
+  {cat:'テクノロジ',catCls:'cat-t',q:'ACID特性のうち「一つのトランザクションの処理結果が他のトランザクションに影響しない」性質はどれですか？',opts:['原子性(Atomicity)','一貫性(Consistency)','独立性(Isolation)','永続性(Durability)'],ans:2,exp:'独立性（Isolation）は、複数のトランザクションが互いに干渉せず、独立して実行されるように見える性質です。'},
+  {cat:'テクノロジ',catCls:'cat-t',q:'論理式 NOT(A AND B) と等価なものはどれですか？（ド・モルガンの法則）',opts:['NOT A AND NOT B','NOT A OR NOT B','A OR NOT B','NOT A AND B'],ans:1,exp:'ド・モルガンの法則: NOT(A AND B) = (NOT A) OR (NOT B)。「ANDの否定はORで繋いだ否定」です。'},
+  {cat:'マネジメント',catCls:'cat-m',q:'SLA（サービスレベル合意）に含まれる項目として最も適切なものはどれですか？',opts:['開発者の人件費','サービスの稼働率目標（例: 99.9%）','ソースコードの行数','テストケースの件数'],ans:1,exp:'SLAはサービス提供者と利用者の間で合意する品質目標です。稼働率、応答時間、障害復旧時間（RTO）などが典型的な項目です。'},
+];
+
+function renderQuiz(){
+  document.getElementById('quiz-box').innerHTML=qData.map((q,i)=>`
+    <div class="qc" id="q-${i}">
+      <div class="qn">Q${i+1}/${qData.length}</div>
+      <span class="cat ${q.catCls}">${q.cat}</span>
+      ${q.scenario?`<div class="scenario">${q.scenario}</div>`:''}
+      <div class="qt">${q.q}</div>
+      <div class="qos">${q.opts.map((o,j)=>`
+        <div class="qo" onclick="pick(${i},${j})" id="qo-${i}-${j}">
+          <span class="ol">${String.fromCharCode(65+j)}</span><span>${o}</span>
+        </div>`).join('')}</div>
+      <div class="qe" id="qe-${i}"></div>
+    </div>
+  `).join('');
+}
+
+let picks={};
+function pick(qi,oi){
+  if(document.getElementById('qe-'+qi).classList.contains('vis'))return;
+  document.querySelectorAll(`#q-${qi} .qo`).forEach(o=>o.classList.remove('sel'));
+  document.getElementById(`qo-${qi}-${oi}`).classList.add('sel');
+  picks[qi]=oi;
+}
+
+function gradeQuiz(){
+  let ok=0;
+  qData.forEach((q,i)=>{
+    const s=picks[i]; if(s===undefined)return;
+    document.querySelectorAll(`#q-${i} .qo`).forEach(o=>o.classList.add('dis'));
+    const sE=document.getElementById(`qo-${i}-${s}`);
+    const cE=document.getElementById(`qo-${i}-${q.ans}`);
+    const eE=document.getElementById(`qe-${i}`);
+    if(s===q.ans){sE.classList.remove('sel');sE.classList.add('ok');eE.className='qe vis ok-e';eE.innerHTML=`<strong>✅ 正解！</strong> ${q.exp}`;ok++;}
+    else{sE.classList.remove('sel');sE.classList.add('ng');cE.classList.add('ok');eE.className='qe vis ng-e';eE.innerHTML=`<strong>❌ 不正解</strong>（正解: ${String.fromCharCode(65+q.ans)}）<br>${q.exp}`;}
+  });
+  const pct=Math.round(ok/qData.length*100);
+  const sb=document.getElementById('sb');sb.classList.add('vis');
+  let g,gc;
+  if(pct>=80){g='合格レベル！🎉';gc='var(--grn)';}
+  else if(pct>=60){g='もう少し！💪';gc='var(--acc)';}
+  else{g='要復習 📖';gc='var(--red)';}
+
+  // Category breakdown
+  const cats={};
+  qData.forEach((q,i)=>{
+    if(!cats[q.cat])cats[q.cat]={ok:0,total:0};
+    cats[q.cat].total++;
+    if(picks[i]===q.ans)cats[q.cat].ok++;
+  });
+  const catHtml=Object.entries(cats).map(([k,v])=>`${k}: ${v.ok}/${v.total} (${Math.round(v.ok/v.total*100)}%)`).join(' | ');
+
+  sb.innerHTML=`
+    <div class="sr" style="--pct:${pct}%;background:var(--bg2);color:${gc}">${pct}<span style="font-size:0.85rem">%</span></div>
+    <div style="font-size:1rem;font-weight:700;color:${gc}">${g}</div>
+    <div style="color:var(--ink3);font-size:0.85rem;margin-top:0.3rem;">${qData.length}問中 ${ok}問正解</div>
+    <div style="color:var(--ink3);font-size:0.78rem;margin-top:0.6rem;padding:0.6rem;background:var(--bg2);border-radius:var(--radius);font-family:var(--mono);">${catHtml}</div>
+    <div style="margin-top:1.2rem;"><button class="btn btn-p" onclick="retryQ()">🔄 もう一度挑戦</button></div>
+  `;
+  sb.scrollIntoView({behavior:'smooth',block:'center'});
+  document.getElementById('q-submit').style.display='none';
+  mark('quiz');
+}
+
+function retryQ(){
+  picks={};renderQuiz();
+  document.getElementById('sb').classList.remove('vis');
+  document.getElementById('q-submit').style.display='inline-flex';
+  window.scrollTo({top:document.getElementById('p-quiz').offsetTop,behavior:'smooth'});
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
